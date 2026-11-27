@@ -44,6 +44,7 @@ dependencies {
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.messaging)
     implementation(libs.material)
+    implementation(libs.recyclerview)
     implementation(libs.roundedimageview)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
