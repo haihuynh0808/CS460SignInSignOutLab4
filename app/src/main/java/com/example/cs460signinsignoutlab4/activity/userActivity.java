@@ -1,5 +1,6 @@
 package com.example.cs460signinsignoutlab4.activity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -13,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.cs460signinsignoutlab4.R;
 import com.example.cs460signinsignoutlab4.adapters.UsersAdapter;
 import com.example.cs460signinsignoutlab4.databinding.ActivityUserBinding;
+import com.example.cs460signinsignoutlab4.listeners.UserListener;
 import com.example.cs460signinsignoutlab4.models.User;
 import com.example.cs460signinsignoutlab4.utilities.Constants;
 import com.example.cs460signinsignoutlab4.utilities.PreferenceManager;
@@ -22,7 +24,7 @@ import com.google.firebase.firestore.QueryDocumentSnapshot;
 import java.util.ArrayList;
 import java.util.List;
 
-public class userActivity extends AppCompatActivity {
+public class userActivity extends AppCompatActivity implements UserListener {
 
     private ActivityUserBinding binding;
     private PreferenceManager preferenceManager;
@@ -64,7 +66,7 @@ public class userActivity extends AppCompatActivity {
                             users.add(user);
                         }
                         if(users.size()>0) {
-                            UsersAdapter usersAdapter = new UsersAdapter(users);
+                            UsersAdapter usersAdapter = new UsersAdapter(users,this);
                             binding.userRecyclerView.setAdapter(usersAdapter);
                             binding.userRecyclerView.setVisibility(View.VISIBLE);
                         }
@@ -90,5 +92,13 @@ public class userActivity extends AppCompatActivity {
         else {
             binding.progressBar.setVisibility(View.INVISIBLE);
         }
+    }
+
+    @Override
+    public void onUserClicked(User user) {
+        Intent intent = new Intent(getApplicationContext(), ChatActivity.class);
+        intent.putExtra(Constants.KEY_USER,user);
+        startActivity(intent);
+        finish();
     }
 }
