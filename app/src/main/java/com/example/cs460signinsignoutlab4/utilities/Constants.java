@@ -1,5 +1,8 @@
 package com.example.cs460signinsignoutlab4.utilities;
 
+/**
+ * Defines shared Firestore field names, collection names and preference keys.
+ */
 public class Constants {
 
     public static final String KEY_COLLECTION_USERS = "User";

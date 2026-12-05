@@ -46,6 +46,11 @@ public class SignUpActivity extends AppCompatActivity {
     private String encodeImage;
 
 
+    /**
+     * Initializes the registration layout, preferences and click listeners.
+     *
+     * @param savedInstanceState previous activity state, if available
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -149,6 +154,9 @@ public class SignUpActivity extends AppCompatActivity {
         return Base64.encodeToString(bytes, Base64.DEFAULT);
     }
 
+    /**
+     * Handles the image-picker result, previews the selected bitmap and encodes it for storage.
+     */
     private final ActivityResultLauncher<Intent> pickImage = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {

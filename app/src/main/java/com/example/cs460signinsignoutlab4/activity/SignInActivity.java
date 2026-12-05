@@ -30,6 +30,11 @@ public class SignInActivity extends AppCompatActivity {
     private ActivitySignInBinding binding;
     private PreferenceManager preferenceManager;
 
+    /**
+     * Initializes the sign-in layout, preferences and click listeners.
+     *
+     * @param savedInstanceState previous activity state, if available
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -87,7 +92,10 @@ public class SignInActivity extends AppCompatActivity {
 
                         preferenceManager.putBoolean(Constants.KEY_IS_SIGNED_IN,true);
                         preferenceManager.putString(Constants.KEY_USER_ID,documentSnapshot.getId());
-                        preferenceManager.putString(Constants.KEY_NAME,documentSnapshot.getString(Constants.KEY_NAME));
+                        String firstName = documentSnapshot.getString(Constants.KEY_FIRST_NAME);
+
+                        String lastName = documentSnapshot.getString(Constants.KEY_LAST_NAME);
+                        preferenceManager.putString(Constants.KEY_NAME,firstName + " " + lastName);
                         preferenceManager.putString(Constants.KEY_IMAGE,documentSnapshot.getString(Constants.KEY_IMAGE));
 
                         showToast("Login successful");

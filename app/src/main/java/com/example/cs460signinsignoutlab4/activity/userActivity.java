@@ -24,11 +24,19 @@ import com.google.firebase.firestore.QueryDocumentSnapshot;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Lists registered users and opens a chat with the selected partner.
+ */
 public class userActivity extends AppCompatActivity implements UserListener {
 
     private ActivityUserBinding binding;
     private PreferenceManager preferenceManager;
 
+    /**
+     * Initializes the user-selection screen and requests registered profiles.
+     *
+     * @param savedInstanceState previous activity state, if available
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,10 +47,16 @@ public class userActivity extends AppCompatActivity implements UserListener {
         getUsers();
     }
 
+    /**
+     * Connects the back button to navigation.
+     */
     private void setListeners() {
         binding.imageBack.setOnClickListener(v -> onBackPressed());
     }
 
+    /**
+     * Retrieves Firestore user documents, excludes the current user and displays the remaining profiles.
+     */
     private void getUsers() {
         loading(true);
         FirebaseFirestore database = FirebaseFirestore.getInstance();
@@ -80,11 +94,19 @@ public class userActivity extends AppCompatActivity implements UserListener {
                 });
     }
 
+    /**
+     * Displays the message used when no users are available or a query fails.
+     */
     private void showErrorMessage() {
         binding.textErrorMessage.setText(String.format("%s", "No user available"));
         binding.textErrorMessage.setVisibility(View.VISIBLE);
     }
 
+    /**
+     * Controls the visibility of the loading indicator.
+     *
+     * @param isLoading true while the request is pending
+     */
     private void loading(Boolean isLoading) {
         if(isLoading) {
             binding.progressBar.setVisibility(View.VISIBLE);
@@ -94,6 +116,11 @@ public class userActivity extends AppCompatActivity implements UserListener {
         }
     }
 
+    /**
+     * Opens ChatActivity with the selected user in the Intent.
+     *
+     * @param user selected chat partner
+     */
     @Override
     public void onUserClicked(User user) {
         Intent intent = new Intent(getApplicationContext(), ChatActivity.class);

@@ -36,6 +36,10 @@ import java.util.Locale;
 
 import kotlin.random.XorWowRandom;
 
+/**
+ * Displays a conversation and listens for incoming and outgoing Firestore messages.
+ */
+
 public class ChatActivity extends AppCompatActivity {
 
     private ActivityChatBinding binding;
@@ -45,6 +49,11 @@ public class ChatActivity extends AppCompatActivity {
     private PreferenceManager preferenceManager;
     private FirebaseFirestore database;
 
+    /**
+     * Initializes the chat screen, receiver, adapter and message listeners.
+     *
+     * @param savedInstanceState previous activity state, if available
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,6 +65,9 @@ public class ChatActivity extends AppCompatActivity {
         ListenMessage();
     }
 
+    /**
+     * Creates the message list, adapter, preferences and Firestore reference.
+     */
     private void init() {
         preferenceManager = new PreferenceManager(getApplicationContext());
         chatMessages = new ArrayList<>();
@@ -64,6 +76,9 @@ public class ChatActivity extends AppCompatActivity {
         database = FirebaseFirestore.getInstance();
     }
 
+    /**
+     * Writes a message with sender, receiver and device timestamp, then clears the input.
+     */
     private void sendMessages() {
         HashMap<String, Object> message = new HashMap<>();
         message.put(Constants.KEY_SENDER_ID, preferenceManager.getString(Constants.KEY_USER_ID));
@@ -74,6 +89,9 @@ public class ChatActivity extends AppCompatActivity {
         binding.inputMessage.setText(null);
     }
 
+    /**
+     * Registers Firestore listeners for messages in both directions.
+     */
     private void ListenMessage() {
         database.collection(Constants.KEY_COLLECTION_CHAT)
                 .whereEqualTo(Constants.KEY_SENDER_ID,
@@ -89,6 +107,9 @@ public class ChatActivity extends AppCompatActivity {
                 .addSnapshotListener(eventListener);
     }
 
+    /**
+     * Processes newly added message documents, sorts them by timestamp and refreshes the chat list.
+     */
     private final EventListener <QuerySnapshot> eventListener = ((value, error) -> {
         if (error != null) {
             return;
@@ -120,22 +141,40 @@ public class ChatActivity extends AppCompatActivity {
         binding.progressBar.setVisibility(View.GONE);
     });
 
+    /**
+     * Decodes the receiver profile image from Base64.
+     *
+     * @param encodeImage Base64 image string
+     * @return decoded bitmap
+     */
     private Bitmap getBitmapFromEncodedString(String encodeImage) {
         byte[] bytes = Base64.decode(encodeImage,Base64.DEFAULT);
         return BitmapFactory.decodeByteArray(bytes,0,bytes.length);
     }
 
+    /**
+     * Reads the selected user from the Intent and displays the receiver name.
+     */
     private void loadReceiverDetails() {
         receiverUser = (User) getIntent().getSerializableExtra(Constants.KEY_USER);
         binding.textName.setText(receiverUser.firstname + " " + receiverUser.lastname);
     }
 
+    /**
+     * Connects the back and send controls to their actions.
+     */
     private void setListeners() {
 
         binding.imageBack.setOnClickListener(v -> onBackPressed());
         binding.layoutSend.setOnClickListener(v -> sendMessages());
     }
 
+    /**
+     * Formats the message timestamp for display.
+     *
+     * @param date message timestamp
+     * @return formatted date and time
+     */
     private String getReadableDateTime(Date date) {
         return new SimpleDateFormat("MMM dd, yyyy - hh:mm a", Locale.getDefault()).format(date);
     }
